@@ -1,0 +1,16 @@
+node_modules/
+dist/
+migration-data/
+.env
+.env.local
+.env.*.local
+!.env.example
+.vercel/
+.DS_Store
+backend/firebase-service-account.json
+.firebase/
+desktop.ini
+*.bak
+functions/
+firebase/
+vercel.json
