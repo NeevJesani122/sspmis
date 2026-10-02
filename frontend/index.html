@@ -4846,6 +4846,1100 @@ td {
 }
 </style>
 
+
+
+<style>
+/* =========================================================
+   SSP MOBILE ACTION BOARD V1
+   Mobile-first refinement for My Action Board / Action Board.
+   Desktop remains unchanged.
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  /* -----------------------------------------
+     Page spacing / intro
+     ----------------------------------------- */
+
+  #view-actionBoard.active {
+    padding: 14px 10px 24px !important;
+  }
+
+  #view-actionBoard .action-board-page {
+    width: 100% !important;
+  }
+
+  #view-actionBoard .action-board-intro {
+    margin-bottom: 14px !important;
+  }
+
+  #view-actionBoard .action-board-intro h1 {
+    margin: 2px 0 4px !important;
+
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+  }
+
+  #view-actionBoard .action-board-intro p {
+    margin: 0 !important;
+
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  #view-actionBoard .action-board-kicker {
+    font-size: 9px !important;
+    letter-spacing: 1px !important;
+  }
+
+  /* -----------------------------------------
+     One panel per row
+     ----------------------------------------- */
+
+  #view-actionBoard .action-board-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+
+    gap: 14px !important;
+  }
+
+  #view-actionBoard .action-board-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 12px !important;
+
+    border-radius: 14px !important;
+  }
+
+  #view-actionBoard .action-board-panel-header {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 8px !important;
+
+    margin-bottom: 10px !important;
+  }
+
+  #view-actionBoard .action-board-panel-title {
+    min-width: 0 !important;
+
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+  }
+
+  #view-actionBoard .action-board-panel-icon {
+    flex: 0 0 auto !important;
+  }
+
+  #view-actionBoard .action-board-count {
+    flex: 0 0 auto !important;
+
+    font-size: 10px !important;
+
+    white-space: nowrap !important;
+  }
+
+  /* -----------------------------------------
+     One task per row
+     ----------------------------------------- */
+
+  #view-actionBoard .action-board-cards {
+    display: grid !important;
+
+    grid-template-columns: 1fr !important;
+
+    gap: 10px !important;
+  }
+
+  /* -----------------------------------------
+     Task card
+     ----------------------------------------- */
+
+  #view-actionBoard .action-task-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 13px !important;
+
+    border-radius: 12px !important;
+
+    overflow: hidden !important;
+  }
+
+  /*
+   * Disable desktop hover movement on touch devices.
+   */
+  #view-actionBoard .action-task-card:hover {
+    transform: none !important;
+  }
+
+  /* -----------------------------------------
+     Top row
+     ----------------------------------------- */
+
+  #view-actionBoard .action-task-top {
+    display: grid !important;
+
+    grid-template-columns:
+      34px
+      minmax(0, 1fr)
+      38px !important;
+
+    align-items: start !important;
+
+    gap: 9px !important;
+  }
+
+  #view-actionBoard .action-task-icon {
+    width: 34px !important;
+    height: 34px !important;
+
+    min-width: 34px !important;
+    flex-basis: 34px !important;
+
+    border-radius: 9px !important;
+
+    font-size: 14px !important;
+  }
+
+  #view-actionBoard .action-task-main {
+    min-width: 0 !important;
+  }
+
+  #view-actionBoard .action-task-id {
+    margin-bottom: 4px !important;
+
+    font-size: 10px !important;
+  }
+
+  #view-actionBoard .task-audit-link {
+    display: inline-block !important;
+  }
+
+  #view-actionBoard .action-task-title {
+    margin-bottom: 5px !important;
+
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    line-height: 1.35 !important;
+
+    overflow-wrap: anywhere !important;
+  }
+
+  #view-actionBoard .action-task-meta {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+
+    overflow-wrap: anywhere !important;
+  }
+
+  #view-actionBoard .action-task-arrow {
+    width: 38px !important;
+    height: 38px !important;
+
+    min-width: 38px !important;
+    min-height: 38px !important;
+
+    padding: 0 !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    border-radius: 9px !important;
+  }
+
+  /* -----------------------------------------
+     Assignee block
+     ----------------------------------------- */
+
+  #view-actionBoard .action-task-assignee {
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 6px !important;
+
+    margin-top: 10px !important;
+
+    padding: 8px 9px !important;
+
+    border-radius: 8px !important;
+
+    background: rgba(255,255,255,0.05) !important;
+
+    font-size: 11px !important;
+
+    overflow-wrap: anywhere !important;
+  }
+
+  /* -----------------------------------------
+     Deadline/status/reminder/support
+     ----------------------------------------- */
+
+  #view-actionBoard .action-task-bottom {
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto
+      auto
+      auto !important;
+
+    align-items: center !important;
+
+    gap: 7px !important;
+
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+  }
+
+  #view-actionBoard .action-task-deadline {
+    min-width: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 4px !important;
+
+    margin-right: 0 !important;
+
+    font-size: 10px !important;
+
+    overflow-wrap: anywhere !important;
+  }
+
+  #view-actionBoard .task-status-pill {
+    white-space: nowrap !important;
+
+    font-size: 9px !important;
+
+    padding: 4px 7px !important;
+  }
+
+  #view-actionBoard .action-task-alert button,
+  #view-actionBoard .action-task-support {
+    min-width: 38px !important;
+    min-height: 36px !important;
+
+    padding: 5px 7px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 8px !important;
+
+    font-size: 10px !important;
+  }
+
+  /* -----------------------------------------
+     Deadline Accept / Dispute
+     ----------------------------------------- */
+
+  #view-actionBoard .action-task-decision {
+    display: grid !important;
+
+    grid-template-columns:
+      1fr
+      1fr !important;
+
+    gap: 8px !important;
+
+    margin-top: 10px !important;
+  }
+
+  #view-actionBoard .action-task-decision .action-mini-btn {
+    width: 100% !important;
+
+    min-height: 44px !important;
+
+    margin: 0 !important;
+
+    border-radius: 8px !important;
+
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+
+  /* -----------------------------------------
+     Status controls
+     ----------------------------------------- */
+
+  #view-actionBoard .action-task-status-controls {
+    display: grid !important;
+
+    grid-template-columns:
+      repeat(3, 1fr) !important;
+
+    gap: 6px !important;
+
+    margin-top: 10px !important;
+  }
+
+  #view-actionBoard .action-task-status-controls .action-mini-btn {
+    width: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 42px !important;
+
+    padding: 7px 4px !important;
+
+    margin: 0 !important;
+
+    border-radius: 8px !important;
+
+    font-size: 10px !important;
+
+    white-space: normal !important;
+  }
+
+  /* -----------------------------------------
+     Admin actions
+     ----------------------------------------- */
+
+  #view-actionBoard .action-task-admin {
+    display: grid !important;
+
+    grid-template-columns:
+      1fr
+      1fr !important;
+
+    gap: 8px !important;
+
+    margin-top: 10px !important;
+  }
+
+  #view-actionBoard .action-task-admin button {
+    width: 100% !important;
+
+    min-height: 42px !important;
+
+    margin: 0 !important;
+
+    border-radius: 8px !important;
+
+    font-size: 11px !important;
+  }
+
+  /* -----------------------------------------
+     Empty states
+     ----------------------------------------- */
+
+  #view-actionBoard .action-board-empty {
+    width: 100% !important;
+
+    padding: 18px 12px !important;
+
+    border-radius: 10px !important;
+
+    text-align: center !important;
+
+    font-size: 12px !important;
+  }
+
+  /* -----------------------------------------
+     Footer
+     ----------------------------------------- */
+
+  #view-actionBoard .action-board-footer {
+    margin-top: 10px !important;
+
+    padding: 9px 10px !important;
+
+    font-size: 10px !important;
+
+    border-radius: 8px !important;
+  }
+}
+
+
+/* =========================================================
+   VERY NARROW PHONES
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+  #view-actionBoard.active {
+    padding:
+      10px
+      7px
+      20px !important;
+  }
+
+  #view-actionBoard .action-board-panel {
+    padding:
+      10px !important;
+  }
+
+  #view-actionBoard .action-task-card {
+    padding:
+      11px !important;
+  }
+
+  #view-actionBoard .action-task-top {
+    grid-template-columns:
+      32px
+      minmax(0, 1fr)
+      36px !important;
+  }
+
+  #view-actionBoard .action-task-icon {
+    width:
+      32px !important;
+
+    height:
+      32px !important;
+
+    min-width:
+      32px !important;
+  }
+
+  #view-actionBoard .action-task-title {
+    font-size:
+      13px !important;
+  }
+
+  /*
+   * On the smallest phones the metadata row gets two lines:
+   * deadline/status first, reminder/support second.
+   */
+  #view-actionBoard .action-task-bottom {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto
+      auto !important;
+  }
+
+  #view-actionBoard .action-task-support {
+    grid-column:
+      3 !important;
+  }
+}
+
+
+/* =========================================================
+   LANDSCAPE PHONE REFINEMENT
+   ========================================================= */
+
+@media (
+  max-width: 900px
+) and (
+  max-height: 520px
+) {
+
+  #view-actionBoard .action-board-intro {
+    margin-bottom:
+      9px !important;
+  }
+
+  #view-actionBoard .action-board-intro h1 {
+    font-size:
+      20px !important;
+  }
+
+  #view-actionBoard .action-board-panel {
+    padding:
+      9px !important;
+  }
+
+  #view-actionBoard .action-task-card {
+    padding:
+      10px !important;
+  }
+}
+</style>
+
+
+
+<style>
+/* =========================================================
+   SSP UNIVERSAL MOBILE V1
+   Makes every role-visible SSP view adaptive.
+   Desktop remains unchanged.
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  /* =======================================================
+     GLOBAL VIEW SAFETY
+     ======================================================= */
+
+  .view-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  .view-panel.active {
+    width: 100% !important;
+  }
+
+  .container,
+  #mainContainer {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 10px !important;
+
+    overflow-x: hidden !important;
+  }
+
+  .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 12px !important;
+  }
+
+  .card-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex-wrap: wrap !important;
+
+    gap: 8px !important;
+
+    line-height: 1.3 !important;
+  }
+
+  .badge {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+
+  /* =======================================================
+     ALL TABLES
+     ======================================================= */
+
+  /*
+   * Tables remain fully functional and no columns disappear.
+   * They scroll horizontally inside their own view.
+   */
+
+  .view-panel table {
+    width: max-content !important;
+    min-width: 720px !important;
+    max-width: none !important;
+
+    table-layout: auto !important;
+
+    font-size: 12px !important;
+  }
+
+  .view-panel th,
+  .view-panel td {
+    padding: 10px 9px !important;
+
+    vertical-align: top !important;
+
+    white-space: normal !important;
+
+    line-height: 1.35 !important;
+  }
+
+  /*
+   * Any card containing a table becomes the scroll viewport.
+   */
+  #view-rootTriage .card,
+  #view-adminAlloc .card {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #view-rootTriage .card-title,
+  #view-adminAlloc .card-title {
+    position: sticky !important;
+    left: 0 !important;
+
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+
+    box-sizing: border-box !important;
+
+    background: #FFFFFF !important;
+
+    z-index: 3 !important;
+  }
+
+
+  /* =======================================================
+     ALLOCATE TASK / ROOT TRIAGE
+     ======================================================= */
+
+  #view-rootTriage {
+    padding: 0 !important;
+  }
+
+  #view-rootTriage .card {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #view-rootTriage .card-title {
+    padding: 14px !important;
+
+    font-size: 15px !important;
+  }
+
+  #view-rootTriage table {
+    min-width: 900px !important;
+  }
+
+  #view-rootTriage th {
+    font-size: 10px !important;
+  }
+
+  #view-rootTriage td button {
+    min-height: 40px !important;
+
+    padding: 7px 10px !important;
+
+    margin: 2px !important;
+  }
+
+  #view-rootTriage td select,
+  #view-rootTriage td input {
+    min-height: 42px !important;
+
+    font-size: 14px !important;
+  }
+
+
+  /* =======================================================
+     ALLOCATION WORKBENCH
+     ======================================================= */
+
+  #view-adminAlloc {
+    padding: 0 !important;
+  }
+
+  #view-adminAlloc > .card {
+    padding: 0 !important;
+
+    margin-bottom: 14px !important;
+
+    border-radius: 12px !important;
+  }
+
+  #view-adminAlloc .card-title {
+    padding: 14px !important;
+
+    font-size: 15px !important;
+
+    line-height: 1.3 !important;
+  }
+
+  /*
+   * Disputed deadline table.
+   */
+  #view-adminAlloc .card:first-child table {
+    min-width: 980px !important;
+  }
+
+  /*
+   * Allocation table.
+   */
+  #view-adminAlloc .allocation-main-table {
+    min-width: 900px !important;
+  }
+
+  #view-adminAlloc table select,
+  #view-adminAlloc table input,
+  #view-adminAlloc table textarea {
+    min-width: 120px !important;
+
+    font-size: 14px !important;
+  }
+
+  #view-adminAlloc table select[multiple] {
+    min-height: 80px !important;
+  }
+
+  #view-adminAlloc table button {
+    min-height: 40px !important;
+
+    padding: 7px 8px !important;
+
+    margin: 2px 0 !important;
+  }
+
+
+  /* =======================================================
+     EXECUTIVE REPORTS
+     ======================================================= */
+
+  #view-reports {
+    padding: 0 !important;
+  }
+
+  #view-reports > .card {
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #view-reports .card-title {
+    margin: 0 !important;
+
+    padding: 14px 15px !important;
+
+    background: #F8FAFC !important;
+
+    border-bottom: 1px solid #E2E8F0 !important;
+
+    font-size: 16px !important;
+
+    color: #173A5E !important;
+  }
+
+  #view-reports .grid-2 {
+    display: grid !important;
+
+    grid-template-columns: 1fr !important;
+
+    gap: 0 !important;
+
+    padding: 8px 14px 14px !important;
+  }
+
+  #view-reports .grid-2 > div {
+    display: contents !important;
+  }
+
+  /*
+   * Each report metric becomes a mobile summary row.
+   */
+  #view-reports .grid-2 p {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 12px !important;
+
+    min-height: 48px !important;
+
+    margin: 0 !important;
+
+    padding: 10px 2px !important;
+
+    border-bottom: 1px solid #E8EDF2 !important;
+
+    font-size: 13px !important;
+  }
+
+  #view-reports .grid-2 p:last-child {
+    border-bottom: 0 !important;
+  }
+
+  #view-reports .grid-2 p strong {
+    font-weight: 600 !important;
+
+    color: #475569 !important;
+  }
+
+  #view-reports .grid-2 p span {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+
+    color: #173A5E;
+  }
+
+
+  /* =======================================================
+     USER MANAGEMENT ? SUPER ADMIN
+     ======================================================= */
+
+  #userDirectoryModal {
+    padding: 0 !important;
+
+    align-items: flex-end !important;
+  }
+
+  #userDirectoryModal > .modal {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    max-height: 94dvh !important;
+
+    margin: 0 !important;
+
+    padding: 14px !important;
+
+    border-radius: 18px 18px 0 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #userDirectoryModal h2 {
+    margin: 0 !important;
+
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+  }
+
+  #userDirectoryModal .modal-tab-bar {
+    display: flex !important;
+
+    width: 100% !important;
+
+    gap: 5px !important;
+
+    overflow-x: auto !important;
+
+    margin-bottom: 14px !important;
+
+    padding-bottom: 2px !important;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #userDirectoryModal .modal-tab-btn {
+    flex: 0 0 auto !important;
+
+    min-height: 42px !important;
+
+    padding: 8px 11px !important;
+
+    white-space: nowrap !important;
+
+    font-size: 11px !important;
+  }
+
+  /*
+   * Manage users table becomes independently swipeable.
+   */
+  #userSubTabManage > div[style*="overflow-y"] {
+    width: 100% !important;
+
+    max-height: 55dvh !important;
+
+    overflow: auto !important;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #userDirectoryModal table {
+    min-width: 760px !important;
+
+    font-size: 11px !important;
+  }
+
+  #userDirectoryModal table th,
+  #userDirectoryModal table td {
+    padding: 8px !important;
+  }
+
+  #userDirectoryModal table button {
+    min-height: 38px !important;
+
+    padding: 6px 8px !important;
+
+    font-size: 11px !important;
+  }
+
+  /*
+   * Create User fields become one-column.
+   */
+  #userSubTabCreate form,
+  #newUserForm {
+    width: 100% !important;
+  }
+
+  #userSubTabCreate form > div[style*="grid"],
+  #newUserForm > div[style*="grid"] {
+    grid-template-columns: 1fr !important;
+
+    gap: 0 !important;
+  }
+
+  #userDirectoryModal input,
+  #userDirectoryModal select,
+  #userDirectoryModal textarea {
+    width: 100% !important;
+
+    min-height: 44px !important;
+
+    margin-bottom: 12px !important;
+
+    font-size: 16px !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* =======================================================
+     GENERIC MODALS
+     ======================================================= */
+
+  .modal-overlay {
+    padding: 0 !important;
+
+    align-items: flex-end !important;
+  }
+
+  .modal {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    max-height: 94dvh !important;
+
+    margin: 0 !important;
+
+    padding: 15px !important;
+
+    border-radius: 18px 18px 0 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .modal input,
+  .modal select,
+  .modal textarea {
+    max-width: 100% !important;
+
+    box-sizing: border-box !important;
+  }
+
+  .modal button {
+    touch-action: manipulation;
+  }
+
+
+  /* =======================================================
+     TASK DETAIL MODAL
+     ======================================================= */
+
+  .task-modal {
+    width: 100% !important;
+
+    max-height: 94dvh !important;
+  }
+
+  .task-modal-body {
+    display: grid !important;
+
+    grid-template-columns: 1fr !important;
+
+    gap: 14px !important;
+  }
+
+  .comment-thread,
+  .activity-timeline {
+    max-height: 35dvh !important;
+  }
+
+
+  /* =======================================================
+     BUTTON / INPUT TOUCH SAFETY
+     ======================================================= */
+
+  .view-panel button:not(.action-task-arrow) {
+    min-height: 40px;
+  }
+
+  .view-panel input,
+  .view-panel select,
+  .view-panel textarea {
+    max-width: 100% !important;
+
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+  .container,
+  #mainContainer {
+    padding: 7px !important;
+  }
+
+  #view-rootTriage .card-title,
+  #view-adminAlloc .card-title {
+    width: calc(100vw - 14px) !important;
+    max-width: calc(100vw - 14px) !important;
+
+    padding: 11px !important;
+
+    font-size: 14px !important;
+  }
+
+  #view-reports .card-title {
+    padding: 12px !important;
+  }
+
+  #view-reports .grid-2 {
+    padding-left: 11px !important;
+    padding-right: 11px !important;
+  }
+
+  #userDirectoryModal > .modal,
+  .modal {
+    padding: 12px !important;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .container,
+  #mainContainer {
+    width: calc(100% - 24px) !important;
+    max-width: none !important;
+  }
+
+  #view-rootTriage .card,
+  #view-adminAlloc .card {
+    overflow-x: auto !important;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #view-rootTriage table {
+    min-width: 1000px !important;
+  }
+
+  #view-adminAlloc table {
+    min-width: 900px !important;
+  }
+
+  #userDirectoryModal > .modal {
+    width: min(92vw, 760px) !important;
+    max-width: 92vw !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
