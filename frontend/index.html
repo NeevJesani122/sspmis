@@ -3,6 +3,7 @@
 <head>
   <base target="_top">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SSP Concierge Management Portal</title>
   <!-- Google Fonts: Hind Vadodara for Gujarati -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3827,6 +3828,710 @@ td {
 }
 
 </style>
+
+
+<style>
+/* =========================================================
+   SSP MOBILE DRAWER V1
+   Desktop navigation remains completely unchanged.
+   ========================================================= */
+
+.mobile-menu-button,
+.mobile-nav-drawer,
+.mobile-nav-backdrop {
+  display: none;
+}
+
+/* Keep title/version together on desktop. */
+.mobile-brand-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* =========================================================
+   PHONE / SMALL TABLET NAVIGATION
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  /* -----------------------------------------
+     Compact application header
+     ----------------------------------------- */
+
+  header {
+    min-height: 60px !important;
+    padding: 10px 14px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  header .brand {
+    width: 100%;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+  }
+
+  .mobile-brand-left {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+
+  .mobile-brand-left h1 {
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap;
+  }
+
+  .mobile-brand-left > span {
+    font-size: 9px;
+    opacity: 0.75;
+  }
+
+  /*
+   * Desktop user controls move into the drawer on phones.
+   */
+  header .user-info {
+    display: none !important;
+  }
+
+  /*
+   * Hide the normal horizontally-scrollable navbar.
+   * It remains in the DOM so existing role/display logic still works.
+   */
+  #mainNavbar {
+    display: none !important;
+  }
+
+  /* -----------------------------------------
+     Hamburger
+     ----------------------------------------- */
+
+  .mobile-menu-button {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 9px;
+    background: rgba(255,255,255,0.10);
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .mobile-menu-button span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 4px;
+    background: #FFFFFF;
+  }
+
+  /* -----------------------------------------
+     Dark page backdrop
+     ----------------------------------------- */
+
+  .mobile-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(15, 23, 42, 0.46);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 180ms ease,
+      visibility 180ms ease;
+  }
+
+  .mobile-nav-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* -----------------------------------------
+     Drawer
+     ----------------------------------------- */
+
+  .mobile-nav-drawer {
+    display: flex;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: min(88vw, 360px);
+
+    background: #FFFFFF;
+
+    transform: translateX(105%);
+    transition: transform 220ms ease;
+
+    flex-direction: column;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    box-shadow:
+      -12px 0 32px rgba(15, 23, 42, 0.18);
+  }
+
+  .mobile-nav-drawer.open {
+    transform: translateX(0);
+  }
+
+  /* -----------------------------------------
+     Drawer heading
+     ----------------------------------------- */
+
+  .mobile-nav-header {
+    min-height: 74px;
+
+    padding: 16px 16px 14px;
+
+    background:
+      linear-gradient(
+        135deg,
+        #153554,
+        #1F4E79
+      );
+
+    color: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mobile-nav-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+
+  .mobile-nav-subtitle {
+    margin-top: 3px;
+    font-size: 11px;
+    opacity: 0.76;
+  }
+
+  .mobile-nav-close {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+
+    background: rgba(255,255,255,0.10);
+
+    color: #FFFFFF;
+
+    font-size: 25px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+  }
+
+  /* -----------------------------------------
+     User profile
+     ----------------------------------------- */
+
+  .mobile-nav-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: #F8FAFC;
+
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .mobile-nav-avatar {
+    width: 42px;
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #DCEAF6;
+
+    color: #1F4E79;
+
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .mobile-nav-user-details {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mobile-nav-user-details strong {
+    color: #172B3A;
+    font-size: 14px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-nav-user-details span {
+    color: #64748B;
+    font-size: 11px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* -----------------------------------------
+     Navigation links
+     ----------------------------------------- */
+
+  .mobile-nav-links {
+    padding: 8px;
+  }
+
+  .mobile-nav-link {
+    width: 100%;
+
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    margin: 2px 0;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: left;
+
+    cursor: pointer;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link:active {
+    background: #EEF4F8;
+  }
+
+  .mobile-nav-link.active {
+    background: #E5F0F8;
+    color: #1F4E79;
+  }
+
+  .mobile-nav-link-icon {
+    width: 26px;
+    flex: 0 0 26px;
+
+    display: inline-grid;
+    place-items: center;
+
+    color: #1F4E79;
+
+    font-size: 17px;
+  }
+
+  .mobile-nav-divider {
+    height: 1px;
+    margin: 2px 14px;
+    background: #E2E8F0;
+  }
+
+  /* -----------------------------------------
+     Language
+     ----------------------------------------- */
+
+  .mobile-nav-language {
+    padding: 12px 16px;
+
+    border-top: 1px solid #EEF2F6;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobile-nav-language label {
+    color: #64748B;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.55px;
+  }
+
+  .mobile-nav-language select {
+    width: 100%;
+    min-height: 44px;
+
+    margin: 0 !important;
+
+    background: #FFFFFF;
+  }
+
+  /* -----------------------------------------
+     Logout
+     ----------------------------------------- */
+
+  .mobile-nav-footer {
+    margin-top: auto;
+
+    padding: 12px 16px 18px;
+
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .mobile-nav-logout {
+    width: 100%;
+    min-height: 46px;
+
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+
+    background: #FEF2F2;
+
+    color: #B91C1C;
+
+    font-weight: 700;
+
+    cursor: pointer;
+  }
+
+  /*
+   * Prevent the page behind the drawer from scrolling.
+   */
+  body.mobile-menu-open {
+    overflow: hidden !important;
+  }
+}
+
+/* Tablet/desktop must always use normal navigation. */
+@media (min-width: 701px) {
+
+  .mobile-menu-button,
+  .mobile-nav-drawer,
+  .mobile-nav-backdrop {
+    display: none !important;
+  }
+}
+</style>
+
+
+
+<style>
+/* =========================================================
+   SSP MOBILE ADAPTIVE DRAWER V2
+   Handles variable phone/tablet widths + heights.
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .mobile-nav-drawer {
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    max-height: 100dvh !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    overflow: hidden !important;
+
+    padding-bottom:
+      env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-nav-header {
+    flex: 0 0 auto !important;
+
+    padding-top:
+      calc(
+        14px +
+        env(safe-area-inset-top, 0px)
+      ) !important;
+  }
+
+  /*
+   * Everything between the header and footer gets its own
+   * scroll area. This means short phones never cut off
+   * language/admin/nav options.
+   */
+  .mobile-nav-scroll {
+    flex: 1 1 auto !important;
+
+    min-height: 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior: contain;
+  }
+
+  /*
+   * Footer stays reachable on every screen height.
+   */
+  .mobile-nav-footer {
+    flex: 0 0 auto !important;
+
+    margin-top: 0 !important;
+
+    position: sticky !important;
+    bottom: 0 !important;
+
+    background: #FFFFFF !important;
+
+    padding:
+      12px
+      14px
+      calc(
+        14px +
+        env(safe-area-inset-bottom, 0px)
+      )
+      !important;
+
+    border-top:
+      1px solid #E2E8F0 !important;
+
+    box-shadow:
+      0 -4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .mobile-nav-logout {
+    width: 100% !important;
+
+    min-height: 46px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+  }
+
+  /*
+   * CSS-drawn close icon.
+   * No Unicode character needed.
+   */
+  .mobile-nav-close {
+    position: relative !important;
+
+    display: block !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    min-width: 42px !important;
+    min-height: 42px !important;
+
+    padding: 0 !important;
+
+    border: 1px solid rgba(255,255,255,0.28) !important;
+    border-radius: 9px !important;
+
+    background:
+      rgba(255,255,255,0.10) !important;
+  }
+
+  .mobile-close-line {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 18px;
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: #FFFFFF;
+
+    transform-origin: center;
+  }
+
+  .mobile-close-line-1 {
+    transform:
+      translate(-50%, -50%)
+      rotate(45deg);
+  }
+
+  .mobile-close-line-2 {
+    transform:
+      translate(-50%, -50%)
+      rotate(-45deg);
+  }
+
+  /*
+   * Make drawer width scale properly across phones.
+   */
+  .mobile-nav-drawer {
+    width: min(
+      92vw,
+      360px
+    ) !important;
+  }
+}
+
+
+/* Smaller phones */
+@media (max-width: 390px) {
+
+  .mobile-nav-drawer {
+    width: 94vw !important;
+  }
+
+  .mobile-nav-header {
+    padding-left: 13px !important;
+    padding-right: 13px !important;
+  }
+
+  .mobile-nav-user {
+    padding: 13px !important;
+  }
+
+  .mobile-nav-links {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .mobile-nav-link {
+    min-height: 46px !important;
+
+    padding:
+      9px
+      10px !important;
+
+    font-size: 13px !important;
+  }
+
+  .mobile-nav-language {
+    padding:
+      10px
+      13px !important;
+  }
+}
+
+
+/* Larger phones / small tablets */
+@media (
+  min-width: 391px
+) and (
+  max-width: 700px
+) {
+
+  .mobile-nav-drawer {
+    width: min(
+      88vw,
+      380px
+    ) !important;
+  }
+}
+
+
+/*
+ * Landscape phones often have very little vertical height.
+ */
+@media (
+  max-width: 900px
+) and (
+  max-height: 520px
+) {
+
+  .mobile-nav-header {
+    min-height: 56px !important;
+
+    padding-top:
+      calc(
+        8px +
+        env(safe-area-inset-top, 0px)
+      ) !important;
+
+    padding-bottom:
+      8px !important;
+  }
+
+  .mobile-nav-user {
+    padding: 9px 12px !important;
+  }
+
+  .mobile-nav-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    flex-basis: 34px !important;
+  }
+
+  .mobile-nav-link {
+    min-height: 40px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  .mobile-nav-language {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .mobile-nav-footer {
+    padding-top: 8px !important;
+    padding-bottom:
+      calc(
+        8px +
+        env(safe-area-inset-bottom, 0px)
+      ) !important;
+  }
+
+  .mobile-nav-logout {
+    min-height: 40px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -3889,8 +4594,23 @@ td {
 
     <header>
       <div class="brand">
-        <h1 data-i18n="headerPortalTitle">SSP CONCIERGE PORTAL</h1>
-        <span>v2.0</span>
+        <div class="mobile-brand-left">
+          <h1 data-i18n="headerPortalTitle">SSP CONCIERGE PORTAL</h1>
+          <span>v2.0</span>
+        </div>
+
+        <button
+          id="mobileMenuButton"
+          class="mobile-menu-button"
+          type="button"
+          onclick="openMobileMenu()"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
       <div class="user-info">
         <div>
@@ -3916,6 +4636,83 @@ td {
       <button class="nav-btn" id="tabActionBoard" onclick="showTab('actionBoard')" data-i18n="navActionBoard">Action Board (All Tasks)</button>
       <button class="nav-btn" id="tabReports" onclick="showTab('reports')" data-i18n="navReports">Executive Reports</button>
     </nav>
+
+    <!-- MOBILE NAVIGATION -->
+    <div
+      id="mobileNavBackdrop"
+      class="mobile-nav-backdrop"
+      onclick="closeMobileMenu()"
+    ></div>
+
+    <aside
+      id="mobileNavDrawer"
+      class="mobile-nav-drawer"
+      aria-hidden="true"
+    >
+      <div class="mobile-nav-header">
+        <div>
+          <div class="mobile-nav-title">SSP CONCIERGE</div>
+          <div class="mobile-nav-subtitle">Management Portal</div>
+        </div>
+
+        <button
+          class="mobile-nav-close"
+          type="button"
+          onclick="closeMobileMenu()"
+          aria-label="Close navigation menu"
+        >
+          <span class="mobile-close-line mobile-close-line-1"></span>
+          <span class="mobile-close-line mobile-close-line-2"></span>
+        </button>
+      </div>
+
+      <div class="mobile-nav-scroll">
+
+        <div class="mobile-nav-user">
+          <div class="mobile-nav-avatar" id="mobileNavAvatar">U</div>
+
+          <div class="mobile-nav-user-details">
+            <strong id="mobileNavUserName">User</strong>
+            <span id="mobileNavUserSeva">Seva</span>
+          </div>
+        </div>
+
+        <div
+          id="mobileNavMainLinks"
+          class="mobile-nav-links"
+        ></div>
+
+        <div class="mobile-nav-divider"></div>
+
+        <div
+          id="mobileNavAdminLinks"
+          class="mobile-nav-links"
+        ></div>
+
+        <div class="mobile-nav-language">
+        <label for="mobileLangSelect">Language / &#x0A97;&#x0AC1;&#x0A9C;&#x0AB0;&#x0ABE;&#x0AA4;&#x0AC0;</label>
+
+        <select
+          id="mobileLangSelect"
+          onchange="handleMobileLanguageChange(this.value)"
+        >
+          <option value="en">English</option>
+          <option value="gu">&#x0A97;&#x0AC1;&#x0A9C;&#x0AB0;&#x0ABE;&#x0AA4;&#x0AC0;</option>
+        </select>
+        </div>
+
+      </div>
+
+      <div class="mobile-nav-footer">
+        <button
+          type="button"
+          class="mobile-nav-logout"
+          onclick="handleLogout()"
+        >
+          Log Out
+        </button>
+      </div>
+    </aside>
 
     <div class="container" id="mainContainer">
 
@@ -6975,5 +7772,501 @@ function openEditModal(taskId) {
         .submitTask(payload);
     }
   </script>
+
+
+<script>
+/* =========================================================
+   SSP MOBILE DRAWER JS V1
+
+   IMPORTANT:
+   The drawer does not duplicate role logic.
+
+   It reads the existing desktop navigation/buttons and only
+   exposes controls that are currently available to the user.
+   ========================================================= */
+
+function isMobileNavigationMode() {
+  return window.matchMedia("(max-width: 700px)").matches;
+}
+
+
+function mobileNavElementVisible(element) {
+
+  if (!element) {
+    return false;
+  }
+
+  const style =
+    window.getComputedStyle(element);
+
+  return (
+    style.display !== "none" &&
+    style.visibility !== "hidden"
+  );
+}
+
+
+function mobileNavIconForButton(button) {
+
+  const id =
+    String(button?.id || "");
+
+  const onclick =
+    String(
+      button?.getAttribute("onclick") || ""
+    );
+
+  if (
+    id === "tabNavIntake" ||
+    onclick.includes("'intake'")
+  ) {
+    return "\u002B";
+  }
+
+  if (
+    id === "tabRootTriage" ||
+    onclick.includes("'rootTriage'")
+  ) {
+    return "\u21C4";
+  }
+
+  if (
+    id === "tabAdminAlloc" ||
+    onclick.includes("'adminAlloc'")
+  ) {
+    return "\u25A6";
+  }
+
+  if (
+    id === "tabActionBoard" ||
+    onclick.includes("'actionBoard'")
+  ) {
+    return "\u2713";
+  }
+
+  if (
+    id === "tabReports" ||
+    onclick.includes("'reports'")
+  ) {
+    return "\u25A4";
+  }
+
+  if (
+    id === "btnUserDirModal"
+  ) {
+    return "\u263A";
+  }
+
+  if (
+    id === "btnCommunalTv"
+  ) {
+    return "\u25A3";
+  }
+
+  return "\u203A";
+}
+
+
+function createMobileNavButton(
+  sourceButton,
+  destination
+) {
+
+  if (
+    !sourceButton ||
+    !destination ||
+    !mobileNavElementVisible(sourceButton)
+  ) {
+    return;
+  }
+
+
+  const button =
+    document.createElement("button");
+
+
+  button.type = "button";
+
+  button.className =
+    "mobile-nav-link";
+
+
+  if (
+    sourceButton.classList.contains("active")
+  ) {
+    button.classList.add("active");
+  }
+
+
+  const icon =
+    document.createElement("span");
+
+  icon.className =
+    "mobile-nav-link-icon";
+
+  icon.textContent =
+    mobileNavIconForButton(sourceButton);
+
+
+  const label =
+    document.createElement("span");
+
+  label.textContent =
+    sourceButton.textContent.trim();
+
+
+  button.appendChild(icon);
+  button.appendChild(label);
+
+
+  button.addEventListener(
+    "click",
+    () => {
+
+      closeMobileMenu();
+
+      /*
+       * Trigger the EXISTING real button.
+       *
+       * This preserves all existing role checks,
+       * showTab logic and action behaviour.
+       */
+      sourceButton.click();
+
+    }
+  );
+
+
+  destination.appendChild(button);
+}
+
+
+function rebuildMobileNavigation() {
+
+  const mainLinks =
+    document.getElementById(
+      "mobileNavMainLinks"
+    );
+
+  const adminLinks =
+    document.getElementById(
+      "mobileNavAdminLinks"
+    );
+
+
+  if (
+    !mainLinks ||
+    !adminLinks
+  ) {
+    return;
+  }
+
+
+  mainLinks.innerHTML = "";
+  adminLinks.innerHTML = "";
+
+
+  document
+    .querySelectorAll(
+      "#mainNavbar .nav-btn"
+    )
+    .forEach(
+      button =>
+        createMobileNavButton(
+          button,
+          mainLinks
+        )
+    );
+
+
+  [
+    document.getElementById(
+      "btnUserDirModal"
+    ),
+
+    document.getElementById(
+      "btnCommunalTv"
+    )
+
+  ].forEach(
+    button =>
+      createMobileNavButton(
+        button,
+        adminLinks
+      )
+  );
+
+
+  /*
+   * User information comes from the existing header,
+   * so we do not create another source of truth.
+   */
+
+  const headerName =
+    document.getElementById(
+      "headerName"
+    );
+
+  const headerSeva =
+    document.getElementById(
+      "headerSeva"
+    );
+
+  const mobileName =
+    document.getElementById(
+      "mobileNavUserName"
+    );
+
+  const mobileSeva =
+    document.getElementById(
+      "mobileNavUserSeva"
+    );
+
+  const avatar =
+    document.getElementById(
+      "mobileNavAvatar"
+    );
+
+
+  const name =
+    String(
+      headerName?.textContent ||
+      "User"
+    ).trim();
+
+
+  if (mobileName) {
+    mobileName.textContent =
+      name;
+  }
+
+
+  if (mobileSeva) {
+    mobileSeva.textContent =
+      String(
+        headerSeva?.textContent ||
+        ""
+      ).trim();
+  }
+
+
+  if (avatar) {
+    avatar.textContent =
+      name.charAt(0).toUpperCase() ||
+      "U";
+  }
+
+
+  /*
+   * Keep mobile language selector synchronised
+   * with your existing header selector.
+   */
+
+  const desktopLanguage =
+    document.getElementById(
+      "headerLangSelect"
+    );
+
+  const mobileLanguage =
+    document.getElementById(
+      "mobileLangSelect"
+    );
+
+
+  if (
+    desktopLanguage &&
+    mobileLanguage
+  ) {
+    mobileLanguage.value =
+      desktopLanguage.value;
+  }
+}
+
+
+function openMobileMenu() {
+
+  if (!isMobileNavigationMode()) {
+    return;
+  }
+
+  rebuildMobileNavigation();
+
+  const drawer =
+    document.getElementById(
+      "mobileNavDrawer"
+    );
+
+  const backdrop =
+    document.getElementById(
+      "mobileNavBackdrop"
+    );
+
+  const menuButton =
+    document.getElementById(
+      "mobileMenuButton"
+    );
+
+  drawer?.classList.add(
+    "open"
+  );
+
+  backdrop?.classList.add(
+    "open"
+  );
+
+  document.body.classList.add(
+    "mobile-menu-open"
+  );
+
+  drawer?.setAttribute(
+    "aria-hidden",
+    "false"
+  );
+
+  menuButton?.setAttribute(
+    "aria-expanded",
+    "true"
+  );
+
+  setTimeout(() => {
+    const closeButton =
+      drawer?.querySelector(
+        ".mobile-nav-close"
+      );
+
+    closeButton?.focus();
+  }, 0);
+}
+
+
+function closeMobileMenu() {
+
+  const drawer =
+    document.getElementById(
+      "mobileNavDrawer"
+    );
+
+  const backdrop =
+    document.getElementById(
+      "mobileNavBackdrop"
+    );
+
+  const menuButton =
+    document.getElementById(
+      "mobileMenuButton"
+    );
+
+  if (
+    drawer &&
+    drawer.contains(document.activeElement)
+  ) {
+    menuButton?.focus();
+  }
+
+  drawer?.classList.remove(
+    "open"
+  );
+
+  backdrop?.classList.remove(
+    "open"
+  );
+
+  document.body.classList.remove(
+    "mobile-menu-open"
+  );
+
+  drawer?.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+
+  menuButton?.setAttribute(
+    "aria-expanded",
+    "false"
+  );
+}
+
+
+function handleMobileLanguageChange(
+  value
+) {
+
+  const desktopLanguage =
+    document.getElementById(
+      "headerLangSelect"
+    );
+
+
+  if (desktopLanguage) {
+    desktopLanguage.value =
+      value;
+  }
+
+
+  if (
+    typeof setLanguage ===
+    "function"
+  ) {
+    setLanguage(value);
+  }
+
+
+  rebuildMobileNavigation();
+}
+
+
+/*
+ * Escape key closes the drawer.
+ */
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      event.key === "Escape"
+    ) {
+      closeMobileMenu();
+    }
+
+  }
+);
+
+
+/*
+ * If a phone rotates into desktop/tablet width,
+ * make sure no drawer state remains.
+ */
+window.addEventListener(
+  "resize",
+  () => {
+
+    if (
+      !isMobileNavigationMode()
+    ) {
+      closeMobileMenu();
+    }
+
+  }
+);
+
+
+/*
+ * Refresh the drawer whenever it opens after login/role
+ * rendering. This keeps its permissions aligned with
+ * the existing desktop controls.
+ */
+window.addEventListener(
+  "load",
+  () => {
+
+    setTimeout(
+      rebuildMobileNavigation,
+      250
+    );
+
+  }
+);
+</script>
+
 </body>
 </html>
