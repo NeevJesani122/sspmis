@@ -4532,6 +4532,320 @@ td {
 }
 </style>
 
+
+
+<style>
+/* =========================================================
+   SSP MOBILE INTAKE V1
+   Mobile-first polish for Submit Request screen.
+   Desktop remains unchanged.
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  #view-intake {
+    padding: 0 !important;
+  }
+
+  #view-intake .grid-2 {
+    display: block !important;
+  }
+
+  /* Submit Request becomes a clean mobile panel */
+  #submitRequestCard {
+    padding: 16px !important;
+    margin: 0 0 14px !important;
+
+    border-radius: 14px !important;
+
+    box-shadow:
+      0 2px 10px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  #submitRequestCard .card-title {
+    margin: -16px -16px 16px !important;
+
+    padding: 15px 16px !important;
+
+    border-bottom:
+      1px solid #E2E8F0 !important;
+
+    background:
+      #F8FAFC !important;
+
+    font-size: 17px !important;
+    font-weight: 700 !important;
+
+    color: #173A5E !important;
+  }
+
+  /* Labels */
+  #intakeForm label {
+    display: block !important;
+
+    margin:
+      2px
+      0
+      6px !important;
+
+    font-size: 12px !important;
+    font-weight: 700 !important;
+
+    color: #334155 !important;
+  }
+
+  /* Inputs */
+  #intakeForm input,
+  #intakeForm select,
+  #intakeForm textarea {
+    width: 100% !important;
+
+    min-height: 46px !important;
+
+    padding:
+      11px
+      12px !important;
+
+    margin:
+      0
+      0
+      14px !important;
+
+    border:
+      1px solid #CBD5E1 !important;
+
+    border-radius:
+      9px !important;
+
+    background:
+      #FFFFFF !important;
+
+    font-size:
+      16px !important;
+
+    color:
+      #0F172A !important;
+
+    box-shadow:
+      none !important;
+  }
+
+  #intakeForm textarea {
+    min-height: 110px !important;
+
+    line-height: 1.45 !important;
+  }
+
+  #intakeSuggestion {
+    min-height: 90px !important;
+  }
+
+  #intakeForm input:focus,
+  #intakeForm select:focus,
+  #intakeForm textarea:focus {
+    outline: none !important;
+
+    border-color:
+      #1F4E79 !important;
+
+    box-shadow:
+      0 0 0 3px
+      rgba(31, 78, 121, 0.12)
+      !important;
+  }
+
+  /* Disabled department field */
+  #intakeDepartment:disabled {
+    background:
+      #F1F5F9 !important;
+
+    color:
+      #64748B !important;
+  }
+
+  /* Required star */
+  #intakeForm .required-star {
+    margin-left: 2px;
+
+    color:
+      #EF4444 !important;
+  }
+
+  /* File upload */
+  #intakeImageFile {
+    padding:
+      8px !important;
+
+    background:
+      #F8FAFC !important;
+  }
+
+  #intakeImageFile::file-selector-button {
+    min-height:
+      36px;
+
+    margin-right:
+      10px;
+
+    padding:
+      7px
+      11px;
+
+    border:
+      1px solid #CBD5E1;
+
+    border-radius:
+      7px;
+
+    background:
+      #FFFFFF;
+
+    color:
+      #334155;
+
+    font-weight:
+      600;
+
+    cursor:
+      pointer;
+  }
+
+  /* Image preview */
+  #imagePreviewContainer {
+    margin-top:
+      -4px !important;
+
+    margin-bottom:
+      14px !important;
+  }
+
+  #imagePreview {
+    width:
+      auto !important;
+
+    max-width:
+      100% !important;
+
+    max-height:
+      180px !important;
+
+    border-radius:
+      9px !important;
+  }
+
+  /* Submission button */
+  #btnSubmitIntake {
+    width:
+      100% !important;
+
+    min-height:
+      50px !important;
+
+    margin-top:
+      3px !important;
+
+    border-radius:
+      9px !important;
+
+    font-size:
+      15px !important;
+
+    font-weight:
+      700 !important;
+  }
+
+  /* Reviewer note */
+  #reviewerReadOnlyNote {
+    margin:
+      0
+      0
+      14px !important;
+
+    border-radius:
+      10px !important;
+  }
+
+  /* My Submissions section */
+  .my-submissions-card {
+    margin:
+      0 !important;
+
+    padding:
+      0 !important;
+
+    overflow:
+      hidden !important;
+
+    border-radius:
+      14px !important;
+  }
+
+  .my-submissions-card .card-title {
+    padding:
+      15px
+      16px !important;
+
+    margin:
+      0 !important;
+
+    border-bottom:
+      1px solid #E2E8F0 !important;
+
+    background:
+      #F8FAFC !important;
+
+    font-size:
+      16px !important;
+  }
+
+  .submission-table-wrap {
+    width:
+      100% !important;
+
+    overflow-x:
+      auto !important;
+
+    -webkit-overflow-scrolling:
+      touch;
+  }
+
+  .submission-table {
+    min-width:
+      680px !important;
+
+    margin:
+      0 !important;
+  }
+}
+
+
+/* Very narrow phones */
+@media (max-width: 390px) {
+
+  #submitRequestCard {
+    padding:
+      13px !important;
+  }
+
+  #submitRequestCard .card-title {
+    margin:
+      -13px
+      -13px
+      14px !important;
+
+    padding:
+      13px !important;
+  }
+
+  #intakeForm input,
+  #intakeForm select,
+  #intakeForm textarea {
+    margin-bottom:
+      12px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
