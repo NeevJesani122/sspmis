@@ -6605,7 +6605,7 @@ td {
           <img id="imageViewerSrc" src="" alt="Task Image" style="max-width: 100%; max-height: 65vh; border-radius: 4px; object-fit: contain;">
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <a id="imageViewerDriveLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: var(--primary); font-weight: 600; text-decoration: underline;" data-i18n="openDriveOriginal">Open Original in Google Drive</a>
+          <a id="imageViewerDriveLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: var(--primary); font-weight: 600; text-decoration: underline;" data-i18n="openDriveOriginal">Open Original</a>
           <button onclick="closeImageViewer()" class="btn-primary" style="padding: 6px 14px; font-size: 12px;" data-i18n="btnClose">Close</button>
         </div>
       </div>
@@ -6749,7 +6749,7 @@ td {
         headerPortalTitle: "SSP CONCIERGE",
         loggedInAs: "Logged in:",
         btnUserManagement: "User Management",
-        btnCommunalTv: "Communal TV Mode",
+        btnCommunalTv: "View Community Broadcast",
         btnLogout: "Log Out",
         navSubmitRequest: "Submit a Request",
         navAllocateTask: "Allocate Task",
@@ -6835,7 +6835,7 @@ td {
         btnDeclineSet: "Decline & Set Date",
         btnApproveProposed: "Approve Proposed Date",
         imageViewerHeading: "Task Attachment",
-        openDriveOriginal: "Open Original in Google Drive",
+        openDriveOriginal: "Open Original",
         btnClose: "Close",
         retainModalTitle: "Keep Task with Self",
         retainModalSubtitle: "Add a note outlining the follow-up, personal actions, or context for retaining this suggestion.",
@@ -6860,7 +6860,7 @@ td {
         disputeDeadlineSubtitle: "Disputing this target date routes it back to the Allocation Workbench for Admin review and approval.",
         labelMandatoryFeasibility: "Mandatory Feasibility Constraint Note",
         btnSubmitException: "Submit Exception to Workbench",
-        tvBroadcastTitle: "SSP Concierge MORNING COMMUNITY BROADCAST",
+        tvBroadcastTitle: "SSP Concierge - Community Broadcast",
         tvBroadcastSubtitle: "Live Initiative Highlights, Active Deliverables & Achievements",
         tvLiveSync: "● Live Sync (60s)",
         btnExitDisplay: "Exit Display"
@@ -7909,7 +7909,7 @@ td {
       const isReviewer = role === "REVIEWER";
 
       document.getElementById("btnUserDirModal").style.display = isSuper ? "inline-block" : "none";
-      document.getElementById("btnCommunalTv").style.display = (isSuper || isAdmin) ? "inline-block" : "none";
+      document.getElementById("btnCommunalTv").style.display = "inline-block";
       document.getElementById("tabRootTriage").style.display = isSuper ? "inline-block" : "none";
       document.getElementById("tabAdminAlloc").style.display = (isSuper || isAdmin) ? "inline-block" : "none";
       document.getElementById("tabReports").style.display = isSuper ? "inline-block" : "none";
@@ -8983,7 +8983,7 @@ function openEditModal(taskId) {
       const broadcastTasks = appData.tasks.filter(t => t.displayOnMorningScreen === "Yes" && t.taskStatus !== "Rejected");
 
       if (broadcastTasks.length === 0) {
-        const noTvTasksMsg = currentLang === "gu" ? "પ્રભાત પ્રસારણ માટે કોઈ સક્રિય પહેલ ફ્લેગ કરેલ નથી." : "No active broadcast initiatives flagged for morning display.";
+        const noTvTasksMsg = currentLang === "gu" ? "પ્રભાત પ્રસારણ માટે કોઈ સક્રિય પહેલ ફ્લેગ કરેલ નથી." : "No active community broadcast items are currently published.";
         container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #94A3B8; padding: 60px 20px; font-size: 18px;">${noTvTasksMsg}</div>`;
         return;
       }
