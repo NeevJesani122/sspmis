@@ -6446,7 +6446,22 @@ td {
               <div id="taskModalDetails" style="font-size: 13px; line-height: 1.5; background: #F8FAFC; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border);"></div>
             </div>
 
-            <div id="taskModalAttachmentBox" style="margin-bottom: 16px; display: none;">
+            <div id="taskModalSuggestedSolutionBox" style="margin-bottom: 16px; display: none;">
+              <label>Suggested Solution</label>
+              <div
+                id="taskModalSuggestedSolution"
+                style="
+                  font-size: 13px;
+                  line-height: 1.5;
+                  background: #EFF6FF;
+                  padding: 10px 12px;
+                  border-radius: 6px;
+                  border: 1px solid #BFDBFE;
+                  white-space: pre-wrap;
+                "
+              ></div>
+            </div>
+<div id="taskModalAttachmentBox" style="margin-bottom: 16px; display: none;">
               <label data-i18n="labelAttachment">Attachment</label>
               <div id="taskModalAttachmentContent"></div>
             </div>
@@ -7039,6 +7054,66 @@ td {
       users: []
     };
 
+    // SSP_SUGGESTED_SOLUTION_DISPLAY_V1
+    function renderSuggestedSolution(task, darkMode = false) {
+      const value = String(
+        task && task.suggestion ? task.suggestion : ""
+      ).trim();
+
+      if (!value) return "";
+
+      const label =
+        currentLang === "gu"
+          ? "?????? ????"
+          : "Suggested Solution";
+
+      const background = darkMode
+        ? "rgba(56, 189, 248, 0.10)"
+        : "#EFF6FF";
+
+      const border = darkMode
+        ? "rgba(56, 189, 248, 0.28)"
+        : "#BFDBFE";
+
+      const labelColor = darkMode
+        ? "#7DD3FC"
+        : "#1D4ED8";
+
+      const textColor = darkMode
+        ? "#E2E8F0"
+        : "#334155";
+
+      return `
+        <div style="
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 6px;
+          background: ${background};
+          border: 1px solid ${border};
+        ">
+          <div style="
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: ${labelColor};
+            margin-bottom: 3px;
+          ">
+            ${label}
+          </div>
+
+          <div style="
+            font-size: 12px;
+            line-height: 1.45;
+            color: ${textColor};
+            white-space: pre-wrap;
+          ">
+            ${value}
+          </div>
+        </div>
+      `;
+    }
+
     function cleanDisplayName(value) {
   if (value === null || value === undefined || value === "") {
     return "";
@@ -7208,7 +7283,23 @@ td {
       document.getElementById("taskModalCategory").innerText = `${task.category} • ${task.department || 'General'} • Submitter: ${cleanDisplayName(task.submitterName)}`;
       document.getElementById("taskModalDetails").innerText = task.details;
 
-      const attBox = document.getElementById("taskModalAttachmentBox");
+      const suggestedSolutionBox =
+        document.getElementById("taskModalSuggestedSolutionBox");
+
+      const suggestedSolutionContent =
+        document.getElementById("taskModalSuggestedSolution");
+
+      const suggestedSolution =
+        String(task.suggestion || "").trim();
+
+      if (suggestedSolution) {
+        suggestedSolutionContent.innerText = suggestedSolution;
+        suggestedSolutionBox.style.display = "block";
+      } else {
+        suggestedSolutionContent.innerText = "";
+        suggestedSolutionBox.style.display = "none";
+      }
+const attBox = document.getElementById("taskModalAttachmentBox");
       const attContent = document.getElementById("taskModalAttachmentContent");
       if (task.attachmentLink) {
         attContent.innerHTML = renderAttachmentChip(task.attachmentLink, task.taskId);
@@ -8043,7 +8134,10 @@ td {
             <td>
               <span class="open-task-btn" onclick="openTaskDetails('${t.taskId}')" title="Open ticket"><span>${t.taskId}</span></span>
             </td>
-            <td>${t.details}</td>
+            <td>
+              <div>${t.details}</div>
+              ${renderSuggestedSolution(t)}
+            </td>
             <td>${renderAttachmentChip(t.attachmentLink, t.taskId)}</td>
             <td><span class="badge badge-${t.urgency}">${t.urgency}</span></td>
             <td><span class="badge badge-${badgeClass}">${t.rootTriage}</span></td>
@@ -8076,7 +8170,10 @@ td {
           </td>
           <td>${t.submitterName}</td>
           <td>${t.category}</td>
-          <td>${t.details}</td>
+          <td>
+              <div>${t.details}</div>
+              ${renderSuggestedSolution(t)}
+            </td>
           <td>${renderAttachmentChip(t.attachmentLink, t.taskId)}</td>
           <td><span class="badge badge-${t.urgency}">${t.urgency}</span></td>
           <td class="triage-actions-cell">
@@ -8198,6 +8295,7 @@ td {
             </td>
             <td>
               <div style="font-weight: 600;">${t.details}</div>
+              ${renderSuggestedSolution(t)}
               <div style="font-size: 11px; color: var(--text-muted);">${t.assignedSeva || ""}</div>
             </td>
             <td>👤 ${cleanDisplayName(t.mainResponsible)}</td>
