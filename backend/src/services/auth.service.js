@@ -273,7 +273,10 @@ export async function authenticateWithUsername(
     authResult =
       await firebasePasswordSignIn(
         authEmail,
-        normalizedPassword
+        firebasePasswordForProfile(
+          profile,
+          normalizedPassword
+        )
       );
 
   } catch (error) {
@@ -769,7 +772,10 @@ export async function completeUserPasswordReset(
     verification =
       await firebasePasswordSignIn(
         authEmail,
-        cleanCurrent
+        firebasePasswordForProfile(
+          profile,
+          cleanCurrent
+        )
       );
 
   } catch (error) {
