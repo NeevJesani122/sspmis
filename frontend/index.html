@@ -5940,6 +5940,103 @@ td {
 }
 </style>
 
+
+<style>
+/* SSP_COMMUNITY_BULLETIN_TICKER_V2 */
+
+#communityBulletinTicker {
+  margin-bottom: 24px !important;
+}
+
+#communityBulletinTicker > div > div:first-child {
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+
+  font-size: 14px !important;
+  font-weight: 900 !important;
+
+  letter-spacing: 1px !important;
+}
+
+#communityBulletinViewport {
+  position: relative;
+  overflow: hidden;
+}
+
+#communityBulletinTrack {
+  display: inline-flex;
+  align-items: center;
+
+  width: max-content;
+
+  white-space: nowrap;
+
+  will-change: transform;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  line-height: 1.25;
+
+  letter-spacing: 0.3px;
+
+  color: #F8FAFC;
+}
+
+.ssp-bulletin-item {
+  display: inline-flex;
+  align-items: center;
+
+  white-space: nowrap;
+}
+
+.ssp-bulletin-separator {
+  display: inline-block;
+
+  margin-left: 28px;
+  margin-right: 28px;
+
+  color: #FBBF24;
+
+  font-size: 22px;
+  font-weight: 900;
+}
+
+@media (max-width: 900px) {
+
+  #communityBulletinTrack {
+    font-size: 26px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  #communityBulletinTicker {
+    margin-bottom: 16px !important;
+  }
+
+  #communityBulletinTicker > div > div:first-child {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+
+    font-size: 11px !important;
+  }
+
+  #communityBulletinTrack {
+    font-size: 22px;
+  }
+
+  .ssp-bulletin-separator {
+    margin-left: 18px;
+    margin-right: 18px;
+
+    font-size: 17px;
+  }
+
+}
+</style>
+
 </head>
 <body>
 
@@ -6065,6 +6162,12 @@ td {
       <button class="nav-btn" id="tabRootTriage" onclick="showTab('rootTriage')" data-i18n="navAllocateTask">Allocate Task</button>
       <button class="nav-btn" id="tabAdminAlloc" onclick="showTab('adminAlloc')" data-i18n="navWorkbench">Allocation Workbench</button>
       <button class="nav-btn" id="tabActionBoard" onclick="showTab('actionBoard')" data-i18n="navActionBoard">Action Board (All Tasks)</button>
+      <button
+        class="nav-btn"
+        id="tabBulletin"
+        onclick="showTab('bulletin')"
+        style="display: none;"
+      >Bulletin Board</button>
       <button class="nav-btn" id="tabReports" onclick="showTab('reports')" data-i18n="navReports">Executive Reports</button>
     </nav>
 
@@ -6397,7 +6500,310 @@ td {
 
 </div>
 
-<!-- EXECUTIVE REPORTS -->
+
+      <!-- SSP BULLETIN BOARD V1 -->
+      <div id="view-bulletin" class="view-panel">
+
+        <div class="card">
+          <div
+            class="card-title"
+            style="
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:12px;
+              flex-wrap:wrap;
+            "
+          >
+            <span>Bulletin Board</span>
+
+            <span
+              style="
+                font-size:11px;
+                font-weight:700;
+                color:#92400E;
+                background:#FEF3C7;
+                border:1px solid #FDE68A;
+                padding:5px 9px;
+                border-radius:999px;
+              "
+            >
+              SUPER ADMIN ONLY
+            </span>
+          </div>
+
+          <p
+            style="
+              color:#64748B;
+              margin-bottom:20px;
+              line-height:1.5;
+            "
+          >
+            Publish announcements to the Community Broadcast ticker.
+          </p>
+
+          <form
+            id="bulletinForm"
+            onsubmit="submitBulletinAnnouncement(event)"
+          >
+
+            <input
+              type="hidden"
+              id="bulletinEditingId"
+              value=""
+            >
+
+            <label for="bulletinText">
+              Announcement
+            </label>
+
+            <textarea
+              id="bulletinText"
+              rows="4"
+              maxlength="750"
+              required
+              placeholder="Enter the announcement..."
+              style="
+                width:100%;
+                resize:vertical;
+              "
+            ></textarea>
+
+            <div
+              style="
+                display:flex;
+                flex-wrap:wrap;
+                gap:20px;
+                align-items:flex-end;
+                margin-top:16px;
+              "
+            >
+
+              <div style="min-width:150px;">
+                <label for="bulletinPriority">
+                  Priority
+                </label>
+
+                <input
+                  type="number"
+                  id="bulletinPriority"
+                  value="1"
+                  min="1"
+                  max="999"
+                  style="width:100%;"
+                >
+
+                <div
+                  style="
+                    font-size:11px;
+                    color:#64748B;
+                    margin-top:4px;
+                  "
+                >
+                  Lower numbers appear first.
+                </div>
+              </div>
+
+              <label
+                style="
+                  display:flex;
+                  align-items:center;
+                  gap:8px;
+                  margin:0 0 10px 0;
+                  cursor:pointer;
+                "
+              >
+                <input
+                  type="checkbox"
+                  id="bulletinActive"
+                  checked
+                  style="
+                    width:auto;
+                    margin:0;
+                  "
+                >
+
+                Publish immediately
+              </label>
+
+            </div>
+
+            <div
+              style="
+                display:flex;
+                gap:10px;
+                flex-wrap:wrap;
+                margin-top:20px;
+              "
+            >
+
+              <button
+                id="bulletinSubmitBtn"
+                type="submit"
+                style="
+                  border:0;
+                  background:#1F4E79;
+                  color:white;
+                  padding:10px 18px;
+                  border-radius:6px;
+                  font-weight:700;
+                  cursor:pointer;
+                "
+              >
+                Publish Announcement
+              </button>
+
+              <button
+                id="bulletinCancelEditBtn"
+                type="button"
+                onclick="cancelBulletinEdit()"
+                style="
+                  display:none;
+                  border:1px solid #CBD5E1;
+                  background:white;
+                  color:#334155;
+                  padding:10px 18px;
+                  border-radius:6px;
+                  font-weight:700;
+                  cursor:pointer;
+                "
+              >
+                Cancel Edit
+              </button>
+
+            </div>
+
+          </form>
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-title">
+            Community Broadcast Ticker Speed
+          </div>
+
+          <div
+            style="
+              display:flex;
+              align-items:center;
+              gap:14px;
+              flex-wrap:wrap;
+            "
+          >
+
+            <span
+              style="
+                color:#64748B;
+                font-size:12px;
+                font-weight:700;
+              "
+            >
+              Slow
+            </span>
+
+            <input
+              id="bulletinTickerSpeed"
+              type="range"
+              min="20"
+              max="200"
+              step="10"
+              value="80"
+              oninput="updateBulletinSpeedLabel()"
+              style="
+                flex:1 1 300px;
+                min-width:180px;
+              "
+            >
+
+            <span
+              style="
+                color:#64748B;
+                font-size:12px;
+                font-weight:700;
+              "
+            >
+              Fast
+            </span>
+
+            <strong
+              id="bulletinTickerSpeedValue"
+              style="min-width:75px;"
+            >
+              80 px/s
+            </strong>
+
+            <button
+              type="button"
+              onclick="saveBulletinTickerSpeed()"
+              style="
+                border:0;
+                background:#0F766E;
+                color:white;
+                padding:9px 15px;
+                border-radius:6px;
+                font-weight:700;
+                cursor:pointer;
+              "
+            >
+              Save Speed
+            </button>
+
+          </div>
+
+          <p
+            style="
+              color:#64748B;
+              font-size:12px;
+              margin-top:12px;
+              margin-bottom:0;
+            "
+          >
+            Controls how quickly announcements move across Community Broadcast.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div
+            class="card-title"
+            style="
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              gap:12px;
+            "
+          >
+            <span>Announcements</span>
+
+            <span
+              id="bulletinCount"
+              style="
+                color:#64748B;
+                font-size:12px;
+              "
+            ></span>
+          </div>
+
+          <div id="bulletinAnnouncementList">
+            <div
+              style="
+                text-align:center;
+                padding:30px;
+                color:#94A3B8;
+              "
+            >
+              No announcements have been created yet.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- EXECUTIVE REPORTS -->
       <div id="view-reports" class="view-panel">
         <div class="card">
           <div class="card-title" data-i18n="cardExecSummary">Executive Meeting Summary & System Health</div>
@@ -6737,6 +7143,69 @@ td {
         <button id="btnLogoutTv" onclick="handleLogout()" style="background: rgba(239, 68, 68, 0.8); border: none; color: white; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer;" data-i18n="btnLogout">Log Out</button>
       </div>
     </div>
+    <div
+      id="communityBulletinTicker"
+      style="
+        display:none;
+        margin-bottom:24px;
+        border:1px solid rgba(255,255,255,0.16);
+        border-radius:8px;
+        overflow:hidden;
+        background:rgba(15,23,42,0.92);
+        min-height:46px;
+      "
+    >
+      <div
+        style="
+          display:flex;
+          align-items:stretch;
+          min-height:46px;
+        "
+      >
+
+        <div
+          style="
+            flex:0 0 auto;
+            display:flex;
+            align-items:center;
+            padding:0 16px;
+            background:#B91C1C;
+            color:#FFFFFF;
+            font-size:12px;
+            font-weight:800;
+            letter-spacing:0.8px;
+            z-index:2;
+          "
+        >
+          BULLETIN
+        </div>
+
+        <div
+          id="communityBulletinViewport"
+          style="
+            position:relative;
+            flex:1 1 auto;
+            min-width:0;
+            overflow:hidden;
+            display:flex;
+            align-items:center;
+          "
+        >
+          <div
+            id="communityBulletinTrack"
+            style="
+              display:flex;
+              align-items:center;
+              width:max-content;
+              white-space:nowrap;
+              will-change:transform;
+            "
+          ></div>
+        </div>
+
+      </div>
+    </div>
+
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px;" id="kioskCards"></div>
   </div>
 
@@ -7051,7 +7520,11 @@ td {
     let appData = {
       tasks: [],
       sevaTeams: [],
-      users: []
+      users: [],
+      announcements: [],
+      bulletinSettings: {
+        tickerSpeed: 80
+      }
     };
 
     // SSP_SUGGESTED_SOLUTION_DISPLAY_V1
@@ -8000,6 +8473,7 @@ const attBox = document.getElementById("taskModalAttachmentBox");
       const isReviewer = role === "REVIEWER";
 
       document.getElementById("btnUserDirModal").style.display = isSuper ? "inline-block" : "none";
+      document.getElementById("tabBulletin").style.display = isSuper ? "inline-block" : "none";
       document.getElementById("btnCommunalTv").style.display = "inline-block";
       document.getElementById("tabRootTriage").style.display = isSuper ? "inline-block" : "none";
       document.getElementById("tabAdminAlloc").style.display = (isSuper || isAdmin) ? "inline-block" : "none";
@@ -8083,6 +8557,10 @@ const attBox = document.getElementById("taskModalAttachmentBox");
           appData.tasks = res.tasks || [];
           appData.sevaTeams = res.sevaTeams || [];
           appData.users = res.users || [];
+          appData.announcements = res.announcements || [];
+          appData.bulletinSettings = res.bulletinSettings || {
+            tickerSpeed: 80
+          };
           renderAll();
 
           if (activeTaskModalId) {
@@ -8107,6 +8585,7 @@ const attBox = document.getElementById("taskModalAttachmentBox");
       renderAdminAlloc();
       renderActionBoard();
       renderReports();
+      renderBulletinBoard();
     }
 
     // 1. Recent Submissions Overview
@@ -9077,6 +9556,7 @@ function openEditModal(taskId) {
     }
 
     function renderKiosk() {
+      renderCommunityBulletinTicker();
       const container = document.getElementById("kioskCards");
       const broadcastTasks = appData.tasks.filter(t => t.displayOnMorningScreen === "Yes" && t.taskStatus !== "Rejected");
 
@@ -9922,6 +10402,1106 @@ window.addEventListener(
 
   }
 );
+
+
+/* =========================================================
+   SSP_BULLETIN_BOARD_FUNCTIONS_V1
+   ========================================================= */
+
+
+function escapeBulletinHtml(value) {
+  return String(
+    value == null ? "" : value
+  )
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+
+function formatBulletinDate(value) {
+
+  if (!value) return "";
+
+  const date =
+    new Date(value);
+
+  if (
+    Number.isNaN(
+      date.getTime()
+    )
+  ) {
+    return "";
+  }
+
+  return date.toLocaleString();
+}
+
+
+function updateBulletinSpeedLabel() {
+
+  const slider =
+    document.getElementById(
+      "bulletinTickerSpeed"
+    );
+
+  const label =
+    document.getElementById(
+      "bulletinTickerSpeedValue"
+    );
+
+  if (!slider || !label) {
+    return;
+  }
+
+  label.textContent =
+    slider.value + " px/s";
+}
+
+
+function renderBulletinBoard() {
+
+  const list =
+    document.getElementById(
+      "bulletinAnnouncementList"
+    );
+
+  if (!list) {
+    return;
+  }
+
+
+  if (
+    !sessionUser ||
+    sessionUser.role !== "SUPER_ADMIN"
+  ) {
+    list.innerHTML = "";
+    return;
+  }
+
+
+  const announcements =
+    Array.isArray(
+      appData.announcements
+    )
+      ? [...appData.announcements]
+      : [];
+
+
+  announcements.sort(
+    (a, b) => {
+
+      const priorityDifference =
+        Number(a.priority || 1) -
+        Number(b.priority || 1);
+
+      if (priorityDifference !== 0) {
+        return priorityDifference;
+      }
+
+      return String(
+        b.createdAt || ""
+      ).localeCompare(
+        String(
+          a.createdAt || ""
+        )
+      );
+    }
+  );
+
+
+  const count =
+    document.getElementById(
+      "bulletinCount"
+    );
+
+  if (count) {
+    count.textContent =
+      announcements.length +
+      (
+        announcements.length === 1
+          ? " announcement"
+          : " announcements"
+      );
+  }
+
+
+  const speed =
+    Number(
+      appData.bulletinSettings
+        ?.tickerSpeed ||
+      80
+    );
+
+
+  const slider =
+    document.getElementById(
+      "bulletinTickerSpeed"
+    );
+
+  if (slider) {
+    slider.value =
+      String(speed);
+  }
+
+  updateBulletinSpeedLabel();
+
+
+  if (
+    announcements.length === 0
+  ) {
+
+    list.innerHTML =
+      '<div style="' +
+      'text-align:center;' +
+      'padding:36px 18px;' +
+      'color:#94A3B8;' +
+      'border:1px dashed #CBD5E1;' +
+      'border-radius:8px;' +
+      '">' +
+      'No announcements have been created yet.' +
+      '</div>';
+
+    return;
+  }
+
+
+  list.innerHTML =
+    announcements
+      .map(item => {
+
+        const active =
+          item.active === true;
+
+        const statusText =
+          active
+            ? "ACTIVE"
+            : "INACTIVE";
+
+        const statusStyle =
+          active
+            ? "background:#DCFCE7;color:#166534;border-color:#BBF7D0;"
+            : "background:#F1F5F9;color:#475569;border-color:#CBD5E1;";
+
+        const created =
+          formatBulletinDate(
+            item.createdAt
+          );
+
+
+        return `
+          <div
+            style="
+              border:1px solid #E2E8F0;
+              border-radius:8px;
+              padding:16px;
+              margin-bottom:12px;
+              background:#FFFFFF;
+            "
+          >
+
+            <div
+              style="
+                display:flex;
+                justify-content:space-between;
+                align-items:flex-start;
+                gap:14px;
+                flex-wrap:wrap;
+              "
+            >
+
+              <div
+                style="
+                  flex:1 1 420px;
+                  min-width:0;
+                "
+              >
+
+                <div
+                  style="
+                    display:flex;
+                    align-items:center;
+                    flex-wrap:wrap;
+                    gap:8px;
+                    margin-bottom:10px;
+                  "
+                >
+
+                  <span
+                    style="
+                      font-size:10px;
+                      font-weight:800;
+                      border:1px solid;
+                      border-radius:999px;
+                      padding:4px 8px;
+                      ${statusStyle}
+                    "
+                  >
+                    ${statusText}
+                  </span>
+
+
+                  <span
+                    style="
+                      font-size:11px;
+                      color:#64748B;
+                      background:#F8FAFC;
+                      border:1px solid #E2E8F0;
+                      border-radius:999px;
+                      padding:4px 8px;
+                    "
+                  >
+                    Priority
+                    ${escapeBulletinHtml(
+                      item.priority || 1
+                    )}
+                  </span>
+
+                </div>
+
+
+                <div
+                  style="
+                    color:#1E293B;
+                    font-size:15px;
+                    line-height:1.55;
+                    white-space:pre-wrap;
+                    overflow-wrap:anywhere;
+                  "
+                >${escapeBulletinHtml(
+                  item.text || ""
+                )}</div>
+
+
+                <div
+                  style="
+                    margin-top:10px;
+                    color:#94A3B8;
+                    font-size:11px;
+                  "
+                >
+                  ${created
+                    ? "Created " +
+                      escapeBulletinHtml(created)
+                    : ""
+                  }
+
+                  ${item.createdBy
+                    ? " by " +
+                      escapeBulletinHtml(
+                        item.createdBy
+                      )
+                    : ""
+                  }
+                </div>
+
+              </div>
+
+
+              <div
+                style="
+                  display:flex;
+                  flex-wrap:wrap;
+                  gap:8px;
+                "
+              >
+
+                <button
+                  type="button"
+                  onclick="editBulletinAnnouncement('${item.announcementId}')"
+                  style="
+                    border:1px solid #CBD5E1;
+                    background:#FFFFFF;
+                    color:#334155;
+                    padding:7px 11px;
+                    border-radius:5px;
+                    font-weight:700;
+                    cursor:pointer;
+                  "
+                >
+                  Edit
+                </button>
+
+
+                <button
+                  type="button"
+                  onclick="toggleBulletinAnnouncement('${item.announcementId}')"
+                  style="
+                    border:1px solid #BFDBFE;
+                    background:#EFF6FF;
+                    color:#1D4ED8;
+                    padding:7px 11px;
+                    border-radius:5px;
+                    font-weight:700;
+                    cursor:pointer;
+                  "
+                >
+                  ${active
+                    ? "Deactivate"
+                    : "Activate"
+                  }
+                </button>
+
+
+                <button
+                  type="button"
+                  onclick="deleteBulletinAnnouncement('${item.announcementId}')"
+                  style="
+                    border:1px solid #FECACA;
+                    background:#FEF2F2;
+                    color:#B91C1C;
+                    padding:7px 11px;
+                    border-radius:5px;
+                    font-weight:700;
+                    cursor:pointer;
+                  "
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+        `;
+
+      })
+      .join("");
+}
+
+
+function submitBulletinAnnouncement(event) {
+
+  event.preventDefault();
+
+
+  if (
+    !sessionUser ||
+    sessionUser.role !== "SUPER_ADMIN"
+  ) {
+    alert(
+      "Only Super Administrators can manage announcements."
+    );
+    return;
+  }
+
+
+  const editingId =
+    String(
+      document.getElementById(
+        "bulletinEditingId"
+      )?.value || ""
+    ).trim();
+
+
+  const text =
+    String(
+      document.getElementById(
+        "bulletinText"
+      )?.value || ""
+    ).trim();
+
+
+  const priority =
+    Number(
+      document.getElementById(
+        "bulletinPriority"
+      )?.value || 1
+    );
+
+
+  const active =
+    document.getElementById(
+      "bulletinActive"
+    )?.checked === true;
+
+
+  if (!text) {
+    alert(
+      "Please enter an announcement."
+    );
+    return;
+  }
+
+
+  const payload = {
+    text,
+    priority,
+    active
+  };
+
+
+  const button =
+    document.getElementById(
+      "bulletinSubmitBtn"
+    );
+
+
+  if (button) {
+    button.disabled = true;
+
+    button.textContent =
+      editingId
+        ? "Saving..."
+        : "Publishing...";
+  }
+
+
+  const runner =
+    google.script.run
+      .withSuccessHandler(
+        result => {
+
+          if (
+            !result ||
+            result.success !== true
+          ) {
+
+            alert(
+              result?.message ||
+              "Announcement could not be saved."
+            );
+
+            if (button) {
+              button.disabled = false;
+            }
+
+            return;
+          }
+
+
+          cancelBulletinEdit();
+
+          refreshData();
+        }
+      )
+      .withFailureHandler(
+        error => {
+
+          alert(
+            "Failed to save announcement: " +
+            (
+              error?.message ||
+              error
+            )
+          );
+
+          if (button) {
+            button.disabled = false;
+          }
+
+        }
+      );
+
+
+  if (editingId) {
+
+    runner.updateAnnouncement(
+      editingId,
+      payload
+    );
+
+  } else {
+
+    runner.createAnnouncement(
+      payload
+    );
+
+  }
+}
+
+
+function editBulletinAnnouncement(
+  announcementId
+) {
+
+  const item =
+    (
+      appData.announcements || []
+    ).find(
+      announcement =>
+        announcement.announcementId ===
+        announcementId
+    );
+
+
+  if (!item) {
+    alert(
+      "Announcement could not be found."
+    );
+    return;
+  }
+
+
+  document.getElementById(
+    "bulletinEditingId"
+  ).value =
+    item.announcementId;
+
+
+  document.getElementById(
+    "bulletinText"
+  ).value =
+    item.text || "";
+
+
+  document.getElementById(
+    "bulletinPriority"
+  ).value =
+    item.priority || 1;
+
+
+  document.getElementById(
+    "bulletinActive"
+  ).checked =
+    item.active === true;
+
+
+  const submit =
+    document.getElementById(
+      "bulletinSubmitBtn"
+    );
+
+  const cancel =
+    document.getElementById(
+      "bulletinCancelEditBtn"
+    );
+
+
+  if (submit) {
+    submit.textContent =
+      "Save Changes";
+  }
+
+
+  if (cancel) {
+    cancel.style.display =
+      "inline-block";
+  }
+
+
+  document.getElementById(
+    "bulletinText"
+  )?.focus();
+}
+
+
+function cancelBulletinEdit() {
+
+  const form =
+    document.getElementById(
+      "bulletinForm"
+    );
+
+  if (form) {
+    form.reset();
+  }
+
+
+  const editing =
+    document.getElementById(
+      "bulletinEditingId"
+    );
+
+  if (editing) {
+    editing.value = "";
+  }
+
+
+  const priority =
+    document.getElementById(
+      "bulletinPriority"
+    );
+
+  if (priority) {
+    priority.value = "1";
+  }
+
+
+  const active =
+    document.getElementById(
+      "bulletinActive"
+    );
+
+  if (active) {
+    active.checked = true;
+  }
+
+
+  const submit =
+    document.getElementById(
+      "bulletinSubmitBtn"
+    );
+
+  if (submit) {
+    submit.disabled = false;
+    submit.textContent =
+      "Publish Announcement";
+  }
+
+
+  const cancel =
+    document.getElementById(
+      "bulletinCancelEditBtn"
+    );
+
+  if (cancel) {
+    cancel.style.display =
+      "none";
+  }
+}
+
+
+function toggleBulletinAnnouncement(
+  announcementId
+) {
+
+  const item =
+    (
+      appData.announcements || []
+    ).find(
+      announcement =>
+        announcement.announcementId ===
+        announcementId
+    );
+
+
+  if (!item) {
+    return;
+  }
+
+
+  google.script.run
+    .withSuccessHandler(
+      result => {
+
+        if (
+          !result ||
+          result.success !== true
+        ) {
+
+          alert(
+            result?.message ||
+            "Announcement could not be updated."
+          );
+
+          return;
+        }
+
+        refreshData();
+      }
+    )
+    .withFailureHandler(
+      error => {
+
+        alert(
+          "Failed to update announcement: " +
+          (
+            error?.message ||
+            error
+          )
+        );
+
+      }
+    )
+    .updateAnnouncement(
+      announcementId,
+      {
+        active:
+          item.active !== true
+      }
+    );
+}
+
+
+function deleteBulletinAnnouncement(
+  announcementId
+) {
+
+  if (
+    !confirm(
+      "Permanently delete this announcement?"
+    )
+  ) {
+    return;
+  }
+
+
+  google.script.run
+    .withSuccessHandler(
+      result => {
+
+        if (
+          !result ||
+          result.success !== true
+        ) {
+
+          alert(
+            result?.message ||
+            "Announcement could not be deleted."
+          );
+
+          return;
+        }
+
+        refreshData();
+      }
+    )
+    .withFailureHandler(
+      error => {
+
+        alert(
+          "Failed to delete announcement: " +
+          (
+            error?.message ||
+            error
+          )
+        );
+
+      }
+    )
+    .deleteAnnouncement(
+      announcementId
+    );
+}
+
+
+function saveBulletinTickerSpeed() {
+
+  const speed =
+    Number(
+      document.getElementById(
+        "bulletinTickerSpeed"
+      )?.value || 80
+    );
+
+
+  google.script.run
+    .withSuccessHandler(
+      result => {
+
+        if (
+          !result ||
+          result.success !== true
+        ) {
+
+          alert(
+            result?.message ||
+            "Ticker speed could not be saved."
+          );
+
+          return;
+        }
+
+
+        appData.bulletinSettings =
+          result.settings || {
+            tickerSpeed: speed
+          };
+
+
+        updateBulletinSpeedLabel();
+
+        alert(
+          "Ticker speed saved."
+        );
+      }
+    )
+    .withFailureHandler(
+      error => {
+
+        alert(
+          "Failed to save ticker speed: " +
+          (
+            error?.message ||
+            error
+          )
+        );
+
+      }
+    )
+    .updateBulletinSettings({
+      tickerSpeed: speed
+    });
+}
+
+
+
+
+// SSP_COMMUNITY_BULLETIN_TICKER_FUNCTIONS_V1
+
+function renderCommunityBulletinTicker() {
+
+  const wrapper =
+    document.getElementById(
+      "communityBulletinTicker"
+    );
+
+  const viewport =
+    document.getElementById(
+      "communityBulletinViewport"
+    );
+
+  const track =
+    document.getElementById(
+      "communityBulletinTrack"
+    );
+
+
+  if (
+    !wrapper ||
+    !viewport ||
+    !track
+  ) {
+    return;
+  }
+
+
+  /*
+   * Stop any previous animation.
+   */
+  if (
+    window.sspBulletinTickerAnimation
+  ) {
+
+    window
+      .sspBulletinTickerAnimation
+      .cancel();
+
+    window
+      .sspBulletinTickerAnimation =
+      null;
+  }
+
+
+  const activeAnnouncements =
+    (
+      Array.isArray(
+        appData.announcements
+      )
+        ? appData.announcements
+        : []
+    )
+      .filter(item =>
+        item &&
+        item.active === true &&
+        String(
+          item.text || ""
+        ).trim() !== ""
+      )
+      .sort((a, b) => {
+
+        const priorityDifference =
+          Number(a.priority || 1) -
+          Number(b.priority || 1);
+
+        if (
+          priorityDifference !== 0
+        ) {
+          return priorityDifference;
+        }
+
+
+        return String(
+          b.createdAt || ""
+        ).localeCompare(
+          String(
+            a.createdAt || ""
+          )
+        );
+
+      });
+
+
+  if (
+    activeAnnouncements.length === 0
+  ) {
+
+    wrapper.style.display =
+      "none";
+
+    track.replaceChildren();
+
+    return;
+  }
+
+
+  wrapper.style.display =
+    "block";
+
+
+  /*
+   * IMPORTANT:
+   *
+   * We now create only ONE copy of the announcements.
+   * The previous version duplicated the segment to create
+   * an endless ticker. This version does not.
+   */
+  track.replaceChildren();
+
+
+  activeAnnouncements.forEach(
+    (item, index) => {
+
+      if (index > 0) {
+
+        const separator =
+          document.createElement(
+            "span"
+          );
+
+        separator.className =
+          "ssp-bulletin-separator";
+
+        separator.textContent =
+          "?";
+
+        track.appendChild(
+          separator
+        );
+      }
+
+
+      const announcement =
+        document.createElement(
+          "span"
+        );
+
+      announcement.className =
+        "ssp-bulletin-item";
+
+      announcement.textContent =
+        String(
+          item.text || ""
+        ).trim();
+
+      track.appendChild(
+        announcement
+      );
+
+    }
+  );
+
+
+  /*
+   * Prevent the text briefly appearing on the left
+   * before the animation starts.
+   */
+  track.style.visibility =
+    "hidden";
+
+
+  requestAnimationFrame(() => {
+
+    const viewportWidth =
+      viewport.clientWidth;
+
+    const trackWidth =
+      track.scrollWidth;
+
+
+    if (
+      viewportWidth <= 0 ||
+      trackWidth <= 0
+    ) {
+
+      track.style.visibility =
+        "visible";
+
+      return;
+    }
+
+
+    /*
+     * Bulletin Board speed is stored in pixels per second.
+     */
+    const speed =
+      Math.max(
+        20,
+        Math.min(
+          200,
+          Number(
+            appData
+              .bulletinSettings
+              ?.tickerSpeed ||
+            80
+          )
+        )
+      );
+
+
+    /*
+     * Travel from completely outside the RIGHT
+     * to completely outside the LEFT.
+     */
+    const startX =
+      viewportWidth;
+
+    const endX =
+      -trackWidth;
+
+    const distance =
+      viewportWidth +
+      trackWidth;
+
+
+    const duration =
+      Math.max(
+        4000,
+        (
+          distance /
+          speed
+        ) * 1000
+      );
+
+
+    track.style.transform =
+      "translateX(" +
+      startX +
+      "px)";
+
+    track.style.visibility =
+      "visible";
+
+
+    window.sspBulletinTickerAnimation =
+      track.animate(
+        [
+          {
+            transform:
+              "translateX(" +
+              startX +
+              "px)"
+          },
+          {
+            transform:
+              "translateX(" +
+              endX +
+              "px)"
+          }
+        ],
+        {
+          duration:
+            duration,
+
+          easing:
+            "linear",
+
+          iterations:
+            Infinity,
+
+          fill:
+            "none"
+        }
+      );
+
+  });
+}
+
+
 </script>
 
 </body>
