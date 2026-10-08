@@ -35,6 +35,35 @@ function authEmailForUsername(username) {
  * Returns the Firebase Web API key used by the Identity
  * Toolkit / Secure Token REST APIs.
  */
+
+
+/*
+ * Legacy Apps Script short-password compatibility.
+ *
+ * Firebase Authentication requires passwords of at least
+ * 6 characters. Some existing SSP MIS users have shorter
+ * passwords which must remain unchanged from the user's
+ * perspective during migration.
+ *
+ * Only the internally submitted Firebase password is wrapped.
+ * The user's actual password is never stored in Firestore.
+ */
+function firebasePasswordForProfile(profile, password) {
+  const raw = String(password ?? "");
+
+  if (profile?.legacyShortPassword !== true) {
+    return raw;
+  }
+
+  const uid = String(
+    profile?.userId ||
+    profile?.uid ||
+    ""
+  ).trim();
+
+  return `SSPMIS_LEGACY:${uid}:${raw}`;
+}
+
 function getFirebaseWebApiKey() {
   const apiKey =
     process.env.SSPMIS_WEB_API_KEY ||
@@ -823,6 +852,9 @@ export async function completeUserPasswordReset(
       mustResetPassword:
         false,
 
+      legacyShortPassword:
+        false,
+
       updatedAt:
         new Date().toISOString()
     });
@@ -1009,6 +1041,9 @@ export async function adminResetUserPassword(
     .update({
       mustResetPassword:
         true,
+
+      legacyShortPassword:
+        false,
 
       updatedAt:
         new Date().toISOString()

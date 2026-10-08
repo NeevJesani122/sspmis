@@ -14,3 +14,7 @@ desktop.ini
 functions/
 firebase/
 vercel.json
+migration-data-backup-*/
+migration-backups/
+
+*.pre-password-migration.bak
