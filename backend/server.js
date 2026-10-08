@@ -197,6 +197,10 @@ const SUPER_ADMIN_FUNCTIONS =
     "createNewUser",
     "updateUserDirectoryRecord",
     "adminResetUserPassword",
+    "createAnnouncement",
+    "updateAnnouncement",
+    "deleteAnnouncement",
+    "updateBulletinSettings",
     "superDeleteTask"
   ]);
 

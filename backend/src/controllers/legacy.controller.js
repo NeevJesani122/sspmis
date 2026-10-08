@@ -36,6 +36,16 @@ import {
 } from "../services/auth.service.js";
 
 
+
+import {
+  getBulletinData,
+  createAnnouncement,
+  updateAnnouncement,
+  deleteAnnouncement,
+  updateBulletinSettings
+} from "../services/announcements.service.js";
+
+
 const notMigrated = (name) => ({
   success: false,
 
@@ -187,8 +197,14 @@ export async function dispatchAppsScriptFunction(
         if (
           role === "DISPLAY_TV"
         ) {
-          const tasks =
-            await getTasks();
+          const [
+            tasks,
+            bulletinData
+          ] =
+            await Promise.all([
+              getTasks(),
+              getBulletinData(req.user)
+            ]);
 
 
           const tvTasks =
@@ -250,7 +266,15 @@ export async function dispatchAppsScriptFunction(
               [],
 
             sevaTeams:
-              []
+              [],
+
+            announcements:
+              bulletinData.announcements || [],
+
+            bulletinSettings:
+              bulletinData.settings || {
+                tickerSpeed: 80
+              }
           });
         }
 
@@ -264,12 +288,14 @@ export async function dispatchAppsScriptFunction(
         const [
           tasks,
           users,
-          masterData
+          masterData,
+          bulletinData
         ] =
           await Promise.all([
             getTasks(),
             getUsers(),
-            getMasterData()
+            getMasterData(),
+            getBulletinData(req.user)
           ]);
 
 
@@ -295,8 +321,90 @@ export async function dispatchAppsScriptFunction(
             masterData.samitis,
 
           sevaTeams:
-            masterData.sevaTeams
+            masterData.sevaTeams,
+
+          announcements:
+            bulletinData.announcements || [],
+
+          bulletinSettings:
+            bulletinData.settings || {
+              tickerSpeed: 80
+            }
         });
+      }
+
+
+      /*
+       * =====================================================
+       * BULLETIN BOARD
+       * =====================================================
+       */
+
+      case "createAnnouncement": {
+        const data =
+          args[0] || {};
+
+        const result =
+          await createAnnouncement(
+            data,
+            req.user
+          );
+
+        return res.json(
+          result
+        );
+      }
+
+
+      case "updateAnnouncement": {
+        const announcementId =
+          args[0];
+
+        const data =
+          args[1] || {};
+
+        const result =
+          await updateAnnouncement(
+            announcementId,
+            data,
+            req.user
+          );
+
+        return res.json(
+          result
+        );
+      }
+
+
+      case "deleteAnnouncement": {
+        const announcementId =
+          args[0];
+
+        const result =
+          await deleteAnnouncement(
+            announcementId,
+            req.user
+          );
+
+        return res.json(
+          result
+        );
+      }
+
+
+      case "updateBulletinSettings": {
+        const data =
+          args[0] || {};
+
+        const result =
+          await updateBulletinSettings(
+            data,
+            req.user
+          );
+
+        return res.json(
+          result
+        );
       }
 
 
