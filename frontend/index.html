@@ -8606,7 +8606,21 @@ const attBox = document.getElementById("taskModalAttachmentBox");
         );
       }
 
-      tbody.innerHTML = filtered.slice().reverse().map(t => {
+      const newestFirst = filtered.slice().sort((a, b) => {
+        const aMatch = /^SSC-(\d+)$/i.exec(String(a.taskId || ""));
+        const bMatch = /^SSC-(\d+)$/i.exec(String(b.taskId || ""));
+
+        if (aMatch && bMatch) {
+          return Number(bMatch[1]) - Number(aMatch[1]);
+        }
+
+        const aTime = Date.parse(a.createdAt || a.timestamp || "") || 0;
+        const bTime = Date.parse(b.createdAt || b.timestamp || "") || 0;
+
+        return bTime - aTime;
+      });
+
+      tbody.innerHTML = newestFirst.map(t => {
         const badgeClass = t.rootTriage.startsWith('Retained') ? 'Retained' : (t.rootTriage.includes('Rejected') ? 'Rejected' : 'Pending');
         return `
           <tr>
